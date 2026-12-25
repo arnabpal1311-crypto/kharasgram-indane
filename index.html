@@ -94,5 +94,64 @@ PIN- 713515</p>
 <p>Proprietor: RAJKUMAR BAIRAGYA</p>
 </footer>
 
-</body>
+<section class="card" id="admin-login">
+  <h2>🔐 Admin Login</h2>
+
+  <input type="email" id="adminEmail"
+    placeholder="Company Email"
+    style="width:100%;padding:12px;margin:8px 0">
+
+  <input type="password" id="adminPassword"
+    placeholder="Admin Password"
+    style="width:100%;padding:12px;margin:8px 0">
+
+  <button class="button" onclick="adminLogin()">
+    Login
+  </button>
+
+  <p id="loginMessage"></p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://mlfdqanxjnmufcihmqys.supabase.co";
+const SUPABASE_KEY = "এখানে আপনার Publishable Key বসান";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function adminLogin() {
+  const email = document.getElementById("adminEmail").value;
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("loginMessage");
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.innerText = "Login Failed: " + error.message;
+    return;
+  }
+
+  const { data: admin, error: adminError } =
+    await supabaseClient
+      .from("admin_settings")
+      .select("user_id")
+      .eq("user_id", data.user.id)
+      .maybeSingle();
+
+  if (adminError || !admin) {
+    await supabaseClient.auth.signOut();
+    message.innerText = "Admin access নেই।";
+    return;
+  }
+
+  message.innerText = "Admin Login Successful!";
+}
+</script></body>
 </html>
