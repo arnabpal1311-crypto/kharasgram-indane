@@ -144,6 +144,7 @@ PIN- 713515</p>
 </button></section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
 async function adminLogout() {
   const { error } = await supabaseClient.auth.signOut();
 
@@ -155,7 +156,7 @@ async function adminLogout() {
   document.getElementById("adminDashboard").hidden = true;
   document.getElementById("admin-login").hidden = false;
   document.getElementById("adminPassword").value = "";
-}<script>
+}
 const SUPABASE_URL = "https://mlfdqanxjnmufcihmqys.supabase.co";
 const SUPABASE_KEY = "sb_publishable_hT0KSQOGqFV-VjSm2ZUSeA_qCAIa5os";
 
@@ -175,9 +176,8 @@ async function adminLogin() {
   });
 
   if (error) {
-    document.getElementById("admin-login").hidden = true;
-document.getElementById("adminDashboard").hidden = false;" + error.message;
-    return;
+  message.innerText = "Login Failed: " + error.message;
+  return;
   }
 
   const { data: admin, error: adminError } =
@@ -194,6 +194,8 @@ document.getElementById("adminDashboard").hidden = false;" + error.message;
   }
 
   message.innerText = "Admin Login Successful!";
+document.getElementById("admin-login").hidden = true;
+document.getElementById("adminDashboard").hidden = false;
 }
 </script></body>
 </html>
