@@ -134,7 +134,19 @@ style="width:100%;padding:12px;margin:8px 0">
 হিসাব জমা করুন
 </button>
 
-<p id="accountMessage"></p></div>
+<p id="accountMessage"></p>
+  <hr>
+<h3>📊 মোট হিসাব</h3>
+
+<p>মোট আয়: ₹<span id="totalIncome">0</span></p>
+
+<p>মোট খরচ: ₹<span id="totalExpense">0</span></p>
+
+<h3>হাতে থাকা টাকা: ₹<span id="balance">0</span></h3>
+
+<button class="button green" onclick="loadAccountSummary()">
+হিসাব দেখুন
+</button></div>
 
   <div class="card">
     <h3>📦 Gas Stock</h3>
@@ -256,5 +268,27 @@ async function saveAccount() {
   document.getElementById("accountDescription").value = "";
   document.getElementById("accountIncome").value = "";
   document.getElementById("accountExpense").value = "";
-}</script></body>
+}async function loadAccountSummary() {
+  const { data, error } = await supabaseClient
+    .from("accounts")
+    .select("income, expense");
+
+  if (error) {
+    alert("হিসাব দেখা যাচ্ছে না: " + error.message);
+    return;
+  }
+
+  const totalIncome = data.reduce(
+    (sum, row) => sum + Number(row.income || 0), 0
+  );
+
+  const totalExpense = data.reduce(
+    (sum, row) => sum + Number(row.expense || 0), 0
+  );
+
+  document.getElementById("totalIncome").innerText = totalIncome;
+  document.getElementById("totalExpense").innerText = totalExpense;
+  document.getElementById("balance").innerText =
+    totalIncome - totalExpense;
+    }</script></body>
 </html>
