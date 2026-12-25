@@ -111,10 +111,51 @@ PIN- 713515</p>
 
   <p id="loginMessage"></p>
 </section>
+<section class="card" id="adminDashboard" hidden>
+  <h2>🔥 KHARASGRAM INDANE</h2>
+  <h3>Admin Dashboard</h3>
 
+  <div class="card">
+    <h3>💰 Daily Income & Expenses</h3>
+    <p>দৈনিক আয় ও খরচের হিসাব</p>
+  </div>
+
+  <div class="card">
+    <h3>📦 Gas Stock</h3>
+    <p>গ্যাসের মজুতের হিসাব</p>
+  </div>
+
+  <div class="card">
+    <h3>🚚 Gas Delivery</h3>
+    <p>গ্যাস ডেলিভারির হিসাব</p>
+  </div>
+
+  <div class="card">
+    <h3>👥 Customer Details</h3>
+    <p>গ্রাহকদের তথ্য</p>
+  </div>
+
+  <div class="card">
+    <h3>📊 Sales Report</h3>
+    <p>বিক্রির হিসাব</p>
+  </div>
+<button class="button" onclick="adminLogout()">
+  Logout
+</button></section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<script>
+async function adminLogout() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert("Logout failed: " + error.message);
+    return;
+  }
+
+  document.getElementById("adminDashboard").hidden = true;
+  document.getElementById("admin-login").hidden = false;
+  document.getElementById("adminPassword").value = "";
+}<script>
 const SUPABASE_URL = "https://mlfdqanxjnmufcihmqys.supabase.co";
 const SUPABASE_KEY = "sb_publishable_hT0KSQOGqFV-VjSm2ZUSeA_qCAIa5os";
 
@@ -134,7 +175,8 @@ async function adminLogin() {
   });
 
   if (error) {
-    message.innerText = "Login Failed: " + error.message;
+    document.getElementById("admin-login").hidden = true;
+document.getElementById("adminDashboard").hidden = false;" + error.message;
     return;
   }
 
