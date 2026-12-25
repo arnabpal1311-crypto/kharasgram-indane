@@ -123,6 +123,23 @@ PIN- 713515</p>
   <div class="card">
     <h3>📦 Gas Stock</h3>
     <p>গ্যাসের মজুতের হিসাব</p>
+    <input type="text" id="accountDescription"
+placeholder="বিবরণ (যেমন গ্যাস বিক্রি)"
+style="width:100%;padding:12px;margin:8px 0">
+
+<input type="number" id="accountIncome"
+placeholder="আয়ের পরিমাণ"
+style="width:100%;padding:12px;margin:8px 0">
+
+<input type="number" id="accountExpense"
+placeholder="খরচের পরিমাণ"
+style="width:100%;padding:12px;margin:8px 0">
+
+<button class="button" onclick="saveAccount()">
+হিসাব জমা করুন
+</button>
+
+<p id="accountMessage"></p>
   </div>
 
   <div class="card">
@@ -197,5 +214,47 @@ async function adminLogin() {
 document.getElementById("admin-login").hidden = true;
 document.getElementById("adminDashboard").hidden = false;
 }
-</script></body>
+async function saveAccount() {
+  const description =
+    document.getElementById("accountDescription").value;
+
+  const income =
+    Number(document.getElementById("accountIncome").value || 0);
+
+  const expense =
+    Number(document.getElementById("accountExpense").value || 0);
+
+  const today = new Date();
+  const entryDate =
+    today.getFullYear() + "-" +
+    String(today.getMonth() + 1).padStart(2, "0") + "-" +
+    String(today.getDate()).padStart(2, "0");
+
+  if (!description || (income === 0 && expense === 0)) {
+    alert("বিবরণ এবং আয় অথবা খরচ লিখুন।");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("accounts")
+    .insert([{
+      entry_date: entryDate,
+      description: description,
+      income: income,
+      expense: expense
+    }]);
+
+  if (error) {
+    document.getElementById("accountMessage").innerText =
+      "হিসাব জমা হয়নি: " + error.message;
+    return;
+  }
+
+  document.getElementById("accountMessage").innerText =
+    "হিসাব সফলভাবে জমা হয়েছে।";
+
+  document.getElementById("accountDescription").value = "";
+  document.getElementById("accountIncome").value = "";
+  document.getElementById("accountExpense").value = "";
+}</script></body>
 </html>
